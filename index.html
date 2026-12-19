@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -60,34 +60,41 @@
     .language-switch {
       display: flex;
       justify-content: center;
-      gap: 8px;
-      margin: 20px 0 25px;
+      margin: 20px 0 18px;
     }
 
-    .language-switch button {
+    .language-switch select {
+      appearance: none;
+      -webkit-appearance: none;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 8px 17px;
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237D858A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+      color: var(--text);
+      padding: 9px 36px 9px 17px;
       border-radius: 20px;
       cursor: pointer;
-      font-size: 12px;
-      transition: .2s;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
     }
 
-    .language-switch button.active {
-      background: var(--accent);
-      color: white;
+    .language-switch select:focus {
+      outline: none;
       border-color: var(--accent);
     }
 
     .category-nav {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      flex-wrap: nowrap;
       gap: 8px;
       margin-bottom: 30px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
+
+    .category-nav::-webkit-scrollbar { display: none; }
+
+    .category-nav button:first-child { margin-left: auto; }
+    .category-nav button:last-child { margin-right: auto; }
 
     .category-nav button {
       background: var(--pill-bg);
@@ -98,6 +105,8 @@
       font-size: 12px;
       cursor: pointer;
       font-family: Arial, sans-serif;
+      flex: 0 0 auto;
+      white-space: nowrap;
     }
 
     .category-nav button.active {
@@ -188,13 +197,15 @@
   <main class="page">
     <header>
       <h1 class="logo">MARAO</h1>
-      <div class="subtitle" data-i18n="subtitle">Батуми • Меню</div>
+      <div class="subtitle" data-i18n="subtitle">Batumi • Menu</div>
     </header>
 
     <div class="language-switch">
-      <button class="active" data-lang="ru">RU</button>
-      <button data-lang="en">EN</button>
-      <button data-lang="ge">GE</button>
+      <select id="languageSelect" aria-label="Language">
+        <option value="ru">Русский</option>
+        <option value="en" selected>English</option>
+        <option value="ge">ქართული</option>
+      </select>
     </div>
 
     <nav class="category-nav" id="categoryNav"></nav>
@@ -209,9 +220,11 @@
         subtitle: "Батуми • Меню",
         priceUnknown: "Цена уточняется",
         categories: {
-          breakfasts: "Завтраки (10:00-12:00)",
+          breakfasts: "Завтраки",
           appetizers: "Аппетайзеры и салаты",
           khachapuri: "Хачапури",
+          desserts: "Десерты",
+          pizza: "Пицца",
           soups: "Супы",
           main: "Основные блюда",
           sides: "Гарниры",
@@ -230,9 +243,11 @@
         subtitle: "Batumi • Menu",
         priceUnknown: "Price to be confirmed",
         categories: {
-          breakfasts: "Breakfast (10:00-12:00)",
+          breakfasts: "Breakfast",
           appetizers: "Appetizers & Salads",
           khachapuri: "Khachapuri",
+          desserts: "Desserts",
+          pizza: "Pizza",
           soups: "Soups",
           main: "Main Courses",
           sides: "Side Dishes",
@@ -251,9 +266,11 @@
         subtitle: "ბათუმი • მენიუ",
         priceUnknown: "ფასი уточняется",
         categories: {
-          breakfasts: "საუზმე (10:00-12:00)",
+          breakfasts: "საუზმე",
           appetizers: "აპეტაიზერები და სალათები",
           khachapuri: "ხაჭაპური",
+          desserts: "დესერტები",
+          pizza: "პიცა",
           soups: "სუპები",
           main: "ძირითადი კერძები",
           sides: "გარნირები",
@@ -276,9 +293,9 @@
         items: [
           {
             name: {
-              ru: "Омлет классический",
-              en: "Classic Omelette",
-              ge: "კლასიკური ომლეტი"
+              ru: "Омлет классический с салатом из свежих овощей",
+              en: "Classic Omelette with Fresh Vegetable Salad",
+              ge: "კლასიკური ომლეტი ახალი ბოსტნეულის სალათით"
             },
             price: 15
           },
@@ -292,9 +309,9 @@
           },
           {
             name: {
-              ru: "Омлет с сыром",
-              en: "Cheese Omelette",
-              ge: "ომლეტი ყველით"
+              ru: "Омлет с сыром и салатом из свежих овощей",
+              en: "Cheese Omelette with Fresh Vegetable Salad",
+              ge: "ომლეტი ყველით და ახალი ბოსტნეულის სალათით"
             },
             price: 15
           },
@@ -407,6 +424,28 @@
       },
 
       {
+        id: "pizza",
+        items: [
+          {
+            name: {
+              ru: "Пицца «Пепперони»",
+              en: "Pepperoni Pizza",
+              ge: "პეპერონის პიცა"
+            },
+            price: 24
+          },
+          {
+            name: {
+              ru: "Пицца «Маргарита»",
+              en: "Margherita Pizza",
+              ge: "მარგარიტა"
+            },
+            price: 21
+          }
+        ]
+      },
+
+      {
         id: "soups",
         items: [
           {
@@ -470,6 +509,14 @@
               ge: "საქონლის ჩაშუშული"
             },
             price: 28
+          },
+          {
+            name: {
+              ru: "Карбонара",
+              en: "Carbonara",
+              ge: "კარბონარა"
+            },
+            price: 22
           }
         ]
       },
@@ -492,6 +539,35 @@
               ge: "კარტოფილი ფრი"
             },
             price: 8
+          },
+          {
+            name: {
+              ru: "Кусочек хлеба",
+              en: "Slice of Bread",
+              ge: "პურის ნაჭერი"
+            },
+            description: {
+              ru: "Белый или чёрный",
+              en: "White or brown",
+              ge: "თეთრი ან შავი"
+            },
+            price: 2
+          },
+          {
+            name: {
+              ru: "Хлебная корзина",
+              en: "Bread Basket",
+              ge: "პურის კალათა"
+            },
+            price: 4
+          },
+          {
+            name: {
+              ru: "Мчади",
+              en: "Mchadi (Cornbread)",
+              ge: "მჭადი"
+            },
+            price: 5
           }
         ]
       },
@@ -522,6 +598,36 @@
               ge: "მაიონეზი"
             },
             price: 3
+          },
+          {
+            name: {
+              ru: "Ткемали",
+              en: "Tkemali",
+              ge: "ტყემალი"
+            },
+            price: 3
+          }
+        ]
+      },
+
+      {
+        id: "desserts",
+        items: [
+          {
+            name: {
+              ru: "Шоколадный фондан",
+              en: "Chocolate Fondant",
+              ge: "შოკოლადის ფონდანი"
+            },
+            price: 15
+          },
+          {
+            name: {
+              ru: "Пеламуши",
+              en: "Pelamushi",
+              ge: "ფელამუში"
+            },
+            price: 10
           }
         ]
       },
@@ -638,6 +744,21 @@
             },
             price: 16.5
           }
+
+          ,
+          {
+            name: {
+              ru: "Сироп к кофе",
+              en: "Coffee Syrup",
+              ge: "სიროფი ყავისთვის"
+            },
+            description: {
+              ru: "Кокосовый или карамельный",
+              en: "Coconut or caramel",
+              ge: "ქოქოსის ან კარამელის"
+            },
+            price: "+1 ₾"
+          }
         ]
       },
 
@@ -740,6 +861,19 @@
               ge: "ბოთლის ლუდი"
             },
             price: 10
+          },
+          {
+            name: {
+              ru: "Чёрный лев",
+              en: "Black Lion",
+              ge: "შავი ლომი"
+            },
+            description: {
+              ru: "Разливное",
+              en: "Draft beer",
+              ge: "ჩამოსასხმელი"
+            },
+            price: 7
           }
         ]
       },
@@ -912,7 +1046,7 @@
       }
     ];
 
-    let currentLanguage = "ru";
+    let currentLanguage = "en";
     let activeCategory = null;
 
     function formatPrice(price) {
@@ -926,6 +1060,7 @@
     }
     function renderNavigation() {
       const nav = document.getElementById("categoryNav");
+      const savedScroll = nav.scrollLeft;
       nav.innerHTML = "";
 
       menuData
@@ -954,6 +1089,15 @@
 
           nav.appendChild(button);
         });
+
+      nav.scrollLeft = savedScroll;
+      const activeButton = nav.querySelector("button.active");
+      if (activeButton) {
+        nav.scrollTo({
+          left: activeButton.offsetLeft - (nav.clientWidth - activeButton.offsetWidth) / 2,
+          behavior: "smooth"
+        });
+      }
     }
 
     function renderMenu() {
@@ -1011,12 +1155,7 @@
       currentLanguage = language;
       document.documentElement.lang = language;
 
-      document.querySelectorAll(".language-switch button").forEach(button => {
-        button.classList.toggle(
-          "active",
-          button.dataset.lang === language
-        );
-      });
+      document.getElementById("languageSelect").value = language;
 
       document.querySelectorAll("[data-i18n]").forEach(element => {
         const key = element.dataset.i18n;
@@ -1027,10 +1166,8 @@
       renderMenu();
     }
 
-    document.querySelectorAll(".language-switch button").forEach(button => {
-      button.addEventListener("click", () => {
-        setLanguage(button.dataset.lang);
-      });
+    document.getElementById("languageSelect").addEventListener("change", event => {
+      setLanguage(event.target.value);
     });
 
     activeCategory = "appetizers";
