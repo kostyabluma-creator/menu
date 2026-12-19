@@ -31,12 +31,12 @@
       max-width: 760px;
       margin: 0 auto;
       padding: 28px 20px 60px;
+      position: relative;
     }
 
     header {
       text-align: center;
-      padding: 25px 15px 30px;
-      border-bottom: 1px solid var(--border);
+      padding: 45px 15px 26px;
       margin-bottom: 22px;
     }
 
@@ -45,6 +45,7 @@
       letter-spacing: 9px;
       color: var(--accent-dark);
       margin: 0;
+      padding-left: 9px;
       font-weight: normal;
     }
 
@@ -54,25 +55,27 @@
       font-family: Arial, sans-serif;
       font-size: 12px;
       letter-spacing: 3px;
+      padding-left: 3px;
       text-transform: uppercase;
     }
 
     .language-switch {
-      display: flex;
-      justify-content: center;
-      margin: 20px 0 18px;
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      z-index: 5;
     }
 
     .language-switch select {
       appearance: none;
       -webkit-appearance: none;
       border: 1px solid var(--border);
-      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237D858A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237D858A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;
       color: var(--text);
-      padding: 9px 36px 9px 17px;
+      padding: 7px 28px 7px 13px;
       border-radius: 20px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12px;
       font-family: Arial, sans-serif;
     }
 
@@ -124,9 +127,7 @@
       font-weight: normal;
       color: var(--accent-dark);
       text-align: center;
-      margin: 0 0 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      margin: 0 0 18px;
     }
 
     .menu-card {
@@ -137,7 +138,7 @@
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 15px;
     }
 
@@ -162,7 +163,6 @@
       font-size: 15px;
       white-space: nowrap;
       font-weight: bold;
-      padding-top: 2px;
     }
 
     .sub-items {
@@ -186,6 +186,7 @@
 
     @media (max-width: 480px) {
       .page { padding: 18px 13px 45px; }
+      .language-switch { right: 13px; }
       .menu-card { padding: 13px; }
       .item-name { font-size: 15px; }
       .section-title { font-size: 22px; }
@@ -202,9 +203,9 @@
 
     <div class="language-switch">
       <select id="languageSelect" aria-label="Language">
-        <option value="ru">Русский</option>
-        <option value="en" selected>English</option>
-        <option value="ge">ქართული</option>
+        <option value="en" selected>Eng</option>
+        <option value="ru">Ru</option>
+        <option value="ge">Ge</option>
       </select>
     </div>
 
@@ -772,9 +773,9 @@
               ge: "წითელი ნახევრად ტკბილი ღვინო"
             },
             description: {
-              ru: "Бокал/1 литр",
-              en: "Glass/1 litre",
-              ge: "ჭიქა/1 ლიტრი"
+              ru: "Бокал / 1 литр",
+              en: "Glass / 1 litre",
+              ge: "ჭიქა / 1 ლიტრი"
             },
             price: "8 / 28 ₾"
           },
@@ -785,9 +786,9 @@
               ge: "წითელი მშრალი ღვინო"
             },
             description: {
-              ru: "Бокал/1 литр",
-              en: "Glass/1 litre",
-              ge: "ჭიქა/1 ლიტრი"
+              ru: "Бокал / 1 литр",
+              en: "Glass / 1 litre",
+              ge: "ჭიქა / 1 ლიტრი"
             },
             price: "8 / 28 ₾"
           },
@@ -798,9 +799,9 @@
               ge: "თეთრი მშრალი ღვინო"
             },
             description: {
-              ru: "Бокал/1 литр",
-              en: "Glass/1 litre",
-              ge: "ჭიქა/1 ლიტრი"
+              ru: "Бокал / 1 литр",
+              en: "Glass / 1 litre",
+              ge: "ჭიქა / 1 ლიტრი"
             },
             price: "7 / 22 ₾"
           }
