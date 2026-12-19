@@ -36,8 +36,8 @@
 
     header {
       text-align: center;
-      padding: 45px 15px 26px;
-      margin-bottom: 22px;
+      padding: 45px 15px 18px;
+      margin-bottom: 0;
     }
 
     .logo {
@@ -82,6 +82,34 @@
     .language-switch select:focus {
       outline: none;
       border-color: var(--accent);
+    }
+
+    .call-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 16px;
+      margin: 0 auto 18px;
+      width: fit-content;
+      max-width: 100%;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .call-text {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .call-phone {
+      display: inline-block;
+      margin-top: 3px;
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-decoration: none;
     }
 
     .category-nav {
@@ -163,6 +191,8 @@
       font-size: 15px;
       white-space: nowrap;
       font-weight: bold;
+      font-family: Arial, sans-serif;
+      font-variant-numeric: lining-nums tabular-nums;
     }
 
     .sub-items {
@@ -209,6 +239,11 @@
       </select>
     </div>
 
+    <div class="call-card">
+      <div class="call-text" data-i18n="callText">Call to order food for a time that suits you or to book a table</div>
+      <a class="call-phone" href="tel:+995558092828">+995 558 09 28 28</a>
+    </div>
+
     <nav class="category-nav" id="categoryNav"></nav>
     <div id="menu"></div>
 
@@ -219,6 +254,7 @@
     const translations = {
       ru: {
         subtitle: "Батуми • Меню",
+        callText: "Позвоните, чтобы заказать еду на нужное время или забронировать столик",
         priceUnknown: "Цена уточняется",
         categories: {
           breakfasts: "Завтраки",
@@ -242,6 +278,7 @@
       },
       en: {
         subtitle: "Batumi • Menu",
+        callText: "Call to order food for a time that suits you or to book a table",
         priceUnknown: "Price to be confirmed",
         categories: {
           breakfasts: "Breakfast",
@@ -265,6 +302,7 @@
       },
       ge: {
         subtitle: "ბათუმი • მენიუ",
+        callText: "დარეკეთ, რომ შეუკვეთოთ საჭმელი სასურველ დროზე ან დაჯავშნოთ მაგიდა",
         priceUnknown: "ფასი уточняется",
         categories: {
           breakfasts: "საუზმე",
@@ -773,9 +811,9 @@
               ge: "წითელი ნახევრად ტკბილი ღვინო"
             },
             description: {
-              ru: "Бокал / 1 литр",
-              en: "Glass / 1 litre",
-              ge: "ჭიქა / 1 ლიტრი"
+              ru: "Бокал/1 литр",
+              en: "Glass/1 litre",
+              ge: "ჭიქა/1 ლიტრი"
             },
             price: "8 / 28 ₾"
           },
@@ -786,9 +824,9 @@
               ge: "წითელი მშრალი ღვინო"
             },
             description: {
-              ru: "Бокал / 1 литр",
-              en: "Glass / 1 litre",
-              ge: "ჭიქა / 1 ლიტრი"
+              ru: "Бокал/1 литр",
+              en: "Glass/1 litre",
+              ge: "ჭიქა/1 ლიტრი"
             },
             price: "8 / 28 ₾"
           },
@@ -799,9 +837,9 @@
               ge: "თეთრი მშრალი ღვინო"
             },
             description: {
-              ru: "Бокал / 1 литр",
-              en: "Glass / 1 litre",
-              ge: "ჭიქა / 1 ლიტრი"
+              ru: "Бокал/1 литр",
+              en: "Glass/1 litre",
+              ge: "ჭიქა/1 ლიტრი"
             },
             price: "7 / 22 ₾"
           }
