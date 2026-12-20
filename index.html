@@ -138,6 +138,19 @@
       color: white;
     }
 
+    .sub-title {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: normal;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      margin: 26px 0 14px;
+    }
+
+    .sub-title:first-of-type { margin-top: 0; }
+
     .menu-section {
       margin-bottom: 30px;
       scroll-margin-top: 15px;
@@ -254,6 +267,11 @@
           khachapuri: "Хачапури",
           desserts: "Десерты",
           pizza: "Пицца",
+          burgers: "Бургеры и сэндвичи",
+          starters: "Закуски, салаты и супы",
+          dough: "Хачапури и пицца",
+          hot: "Основные блюда и гарниры",
+          soft: "Безалкогольные напитки",
           soups: "Супы",
           main: "Основные блюда",
           sides: "Гарниры",
@@ -278,6 +296,11 @@
           khachapuri: "Khachapuri",
           desserts: "Desserts",
           pizza: "Pizza",
+          burgers: "Burgers & Sandwiches",
+          starters: "Starters, Salads & Soups",
+          dough: "Khachapuri & Pizza",
+          hot: "Mains & Sides",
+          soft: "Soft Drinks",
           soups: "Soups",
           main: "Main Courses",
           sides: "Side Dishes",
@@ -302,6 +325,11 @@
           khachapuri: "ხაჭაპური",
           desserts: "დესერტები",
           pizza: "პიცა",
+          burgers: "ბურგერები და სენდვიჩები",
+          starters: "აპეტაიზერები, სალათები და სუპები",
+          dough: "ხაჭაპური და პიცა",
+          hot: "ძირითადი კერძები და გარნირები",
+          soft: "უალკოჰოლო სასმელები",
           soups: "სუპები",
           main: "ძირითადი კერძები",
           sides: "გარნირები",
@@ -472,6 +500,36 @@
               ge: "მარგარიტა"
             },
             price: 21
+          }
+        ]
+      },
+
+      {
+        id: "burgers",
+        items: [
+          {
+            name: {
+              ru: "Бургер классический",
+              en: "Classic Burger",
+              ge: "კლასიკური ბურგერი"
+            },
+            price: 28
+          },
+          {
+            name: {
+              ru: "Бургер фирменный",
+              en: "Signature Burger",
+              ge: "ფირმული ბურგერი"
+            },
+            price: 39
+          },
+          {
+            name: {
+              ru: "Сэндвич",
+              en: "Sandwich",
+              ge: "სენდვიჩი"
+            },
+            price: 26
           }
         ]
       },
@@ -1061,6 +1119,30 @@
     ];
 
     let currentLanguage = "en";
+    const categoryGroups = [
+      { id: "breakfasts", sections: ["breakfasts"] },
+      { id: "starters", sections: ["appetizers", "soups"] },
+      { id: "dough", sections: ["khachapuri", "pizza"] },
+      { id: "burgers", sections: ["burgers"] },
+      { id: "hot", sections: ["main", "sides", "sauces"] },
+      { id: "desserts", sections: ["desserts"] },
+      { id: "coffee", sections: ["coffee"] },
+      { id: "soft", sections: ["cold", "lemonade", "milkshakes", "fresh"] },
+      { id: "wine", sections: ["wine"] },
+      { id: "beer", sections: ["beer"] }
+    ];
+
+    function getGroups() {
+      return categoryGroups
+        .map(group => ({
+          id: group.id,
+          sections: group.sections
+            .map(id => menuData.find(section => section.id === id))
+            .filter(section => section && !section.hidden)
+        }))
+        .filter(group => group.sections.length > 0);
+    }
+
     let activeCategory = null;
 
     function formatPrice(price) {
@@ -1077,8 +1159,7 @@
       const savedScroll = nav.scrollLeft;
       nav.innerHTML = "";
 
-      menuData
-        .filter(section => !section.hidden)
+      getGroups()
         .forEach(section => {
           const button = document.createElement("button");
           button.textContent =
@@ -1118,8 +1199,7 @@
       const menu = document.getElementById("menu");
       menu.innerHTML = "";
 
-      menuData
-        .filter(section => !section.hidden)
+      getGroups()
         .forEach(section => {
           const sectionElement = document.createElement("section");
           sectionElement.className = "menu-section";
@@ -1132,7 +1212,16 @@
 
           sectionElement.appendChild(title);
 
-          section.items.forEach(item => {
+          section.sections.forEach(sub => {
+            if (section.sections.length > 1) {
+              const subTitle = document.createElement("h3");
+              subTitle.className = "sub-title";
+              subTitle.textContent =
+                translations[currentLanguage].categories[sub.id];
+              sectionElement.appendChild(subTitle);
+            }
+
+          sub.items.forEach(item => {
             const card = document.createElement("article");
             card.className = "menu-card";
 
@@ -1159,6 +1248,7 @@
             card.appendChild(info);
             card.appendChild(price);
             sectionElement.appendChild(card);
+          });
           });
 
           menu.appendChild(sectionElement);
