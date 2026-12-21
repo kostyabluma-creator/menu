@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -69,14 +69,21 @@
     .language-switch select {
       appearance: none;
       -webkit-appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237D858A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;
-      color: var(--text);
-      padding: 7px 28px 7px 13px;
+      border: none;
+      background: var(--accent-dark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+      color: white;
+      padding: 9px 32px 9px 16px;
       border-radius: 20px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: bold;
       font-family: Arial, sans-serif;
+      box-shadow: 0 2px 6px rgba(64, 95, 115, 0.3);
+    }
+
+    .language-switch option {
+      background: var(--surface);
+      color: var(--text);
     }
 
     .language-switch select:focus {
@@ -136,6 +143,16 @@
     .category-nav button.active {
       background: var(--accent);
       color: white;
+    }
+
+    .section-note {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      margin: -6px 0 18px;
     }
 
     .sub-title {
@@ -234,14 +251,14 @@
   <main class="page">
     <header>
       <h1 class="logo">MARAO</h1>
-      <div class="subtitle" data-i18n="subtitle">Batumi • Menu</div>
+      <div class="subtitle" data-i18n="subtitle">Батуми • Меню</div>
     </header>
 
     <div class="language-switch">
       <select id="languageSelect" aria-label="Language">
-        <option value="en" selected>Eng</option>
-        <option value="ru">Ru</option>
+        <option value="ru" selected>Ru</option>
         <option value="ge">Ge</option>
+        <option value="en">Eng</option>
       </select>
     </div>
 
@@ -249,7 +266,7 @@
     <div id="menu"></div>
 
     <div class="call-card">
-      <div class="call-text" data-i18n="callText">Call to order food for a time that suits you or to book a table</div>
+      <div class="call-text" data-i18n="callText">Позвоните, чтобы заказать еду на нужное время или забронировать столик</div>
       <a class="call-phone" href="tel:+995558092828">+995 558 09 28 28</a>
     </div>
 
@@ -525,9 +542,9 @@
           },
           {
             name: {
-              ru: "Сэндвич",
-              en: "Sandwich",
-              ge: "სენდვიჩი"
+              ru: "Клаб сэндвич",
+              en: "Club Sandwich",
+              ge: "კლაბ სენდვიჩი"
             },
             price: 26
           }
@@ -839,6 +856,14 @@
               ge: "ქოქოსის ან კარამელის"
             },
             price: "+1 ₾"
+          },
+          {
+            name: {
+              ru: "Молоко к кофе",
+              en: "Milk for Coffee",
+              ge: "რძე ყავისთვის"
+            },
+            price: "+2 ₾"
           }
         ]
       },
@@ -1059,24 +1084,11 @@
               ge: "ლიმონათი 1 ლ"
             },
             description: {
-              ru: "Цитрус · Ягода · Манго",
-              en: "Citrus · Berry · Mango",
-              ge: "ციტრუსი · კენკრა · მანგო"
+              ru: "Цитрус · Клубника · Малина · Манго · Микс · Безалкогольный мохито",
+              en: "Citrus · Strawberry · Raspberry · Mango · Mix · Virgin Mojito",
+              ge: "ციტრუსი · მარწყვი · ჟოლო · მანგო · მიქსი · უალკოჰოლო მოჰიტო"
             },
             price: 25
-          },
-          {
-            name: {
-              ru: "Лимонад 1 л",
-              en: "Lemonade 1 L",
-              ge: "ლიმონათი 1 ლ"
-            },
-            description: {
-              ru: "Микс · Ягодный · Безалкогольный мохито",
-              en: "Mix · Berry · Virgin Mojito",
-              ge: "მიქსი · კენკრა · უალკოჰოლო მოჰიტო"
-            },
-            price: 20
           }
         ]
       },
@@ -1118,19 +1130,28 @@
       }
     ];
 
-    let currentLanguage = "en";
+    let currentLanguage = "ru";
     const categoryGroups = [
       { id: "breakfasts", sections: ["breakfasts"] },
       { id: "starters", sections: ["appetizers", "soups"] },
       { id: "dough", sections: ["khachapuri", "pizza"] },
       { id: "burgers", sections: ["burgers"] },
-      { id: "hot", sections: ["main", "sides", "sauces"] },
+      { id: "hot", sections: ["main", "sides"] },
+      { id: "sauces", sections: ["sauces"] },
       { id: "desserts", sections: ["desserts"] },
       { id: "coffee", sections: ["coffee"] },
       { id: "soft", sections: ["cold", "lemonade", "milkshakes", "fresh"] },
       { id: "wine", sections: ["wine"] },
       { id: "beer", sections: ["beer"] }
     ];
+
+    const categoryNotes = {
+      breakfasts: {
+        ru: "Завтраки до 12:00",
+        en: "Breakfast until 12:00",
+        ge: "საუზმე 12:00-მდე"
+      }
+    };
 
     function getGroups() {
       return categoryGroups
@@ -1211,6 +1232,14 @@
             translations[currentLanguage].categories[section.id];
 
           sectionElement.appendChild(title);
+
+          const note = categoryNotes[section.id];
+          if (note) {
+            const noteElement = document.createElement("div");
+            noteElement.className = "section-note";
+            noteElement.textContent = note[currentLanguage];
+            sectionElement.appendChild(noteElement);
+          }
 
           section.sections.forEach(sub => {
             if (section.sections.length > 1) {
